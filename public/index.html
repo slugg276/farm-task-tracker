@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Task Tracker</title>
+  <meta name="description" content="Track crop and animal tasks by date with Node.js." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Crops · Animals · Dates</p>
+      <h1>Farm Task Tracker</h1>
+      <p class="subtitle">What needs doing today, what is overdue, and what is coming up this week.</p>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <article class="card overdue"><h2>Overdue</h2><p id="count-overdue" class="count">0</p></article>
+      <article class="card"><h2>Due today</h2><p id="count-today" class="count">0</p></article>
+      <article class="card"><h2>Next 7 days</h2><p id="count-upcoming" class="count">0</p></article>
+    </section>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add a task</h2>
+        <form id="task-form">
+          <label>
+            Task
+            <input id="title" type="text" placeholder="Water tomatoes, check goats…" required maxlength="100" />
+          </label>
+          <div class="row">
+            <label>
+              Type
+              <select id="category">
+                <option value="crops">🌱 Crops</option>
+                <option value="animals">🐐 Animals</option>
+              </select>
+            </label>
+            <label>
+              Due date
+              <input id="due-date" type="date" required />
+            </label>
+          </div>
+          <label>
+            Repeat
+            <select id="repeat">
+              <option value="none">Does not repeat</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </label>
+          <label>
+            Notes (optional)
+            <input id="notes" type="text" placeholder="North plot, young goats…" maxlength="300" />
+          </label>
+          <button class="primary" type="submit">Add task</button>
+          <p id="form-error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-heading">
+        <div class="panel-header">
+          <h2 id="list-heading">Your tasks</h2>
+          <label>
+            Show
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="crops">🌱 Crops</option>
+              <option value="animals">🐐 Animals</option>
+            </select>
+          </label>
+        </div>
+        <div id="task-sections"></div>
+      </section>
+    </div>
+
+    <footer><p>Powered by Node.js · Tasks are saved on the server in data/tasks.json</p></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
