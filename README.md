@@ -30,6 +30,11 @@ npm start
 
 Then open <http://localhost:3000>.
 
+**On Windows, the easy way:** after downloading the project, just double-click
+`start.bat` in the project folder. It checks Node.js is installed, starts the
+app, and opens it in your browser. Keep that window open while you use the
+app, and press `Ctrl+C` in it to stop.
+
 Your tasks are saved in `data/tasks.json`, which is created on first run and kept out of Git.
 
 ## Run the tests
@@ -59,6 +64,7 @@ curl -X POST http://localhost:3000/api/tasks \
 
 ```text
 farm-task-tracker/
+├── start.bat          # Windows: double-click to start the app
 ├── server.js          # Node.js server and API routes
 ├── src/
 │   └── tasks.js       # Task logic: validation, repeats, date buckets
